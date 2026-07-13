@@ -1,0 +1,418 @@
+---
+const {
+	pill_label,
+	title,
+	subtitle,
+	image_url,
+	phone_icon,
+	phone_number,
+	phone_text,
+	button_label,
+	button_url,
+	hide_button,
+	name_placeholder,
+	email_placeholder,
+	phone_placeholder,
+	company_placeholder,
+	message_placeholder,
+	newsletter_title,
+	newsletter_desc,
+	newsletter_placeholder,
+	newsletter_btn,
+} = Astro.props.node;
+---
+
+<section class="cta-premium section">
+	<div class="container">
+		<div class="cta-premium__grid">
+			<!-- Left column: form -->
+			<div class="cta-premium__form-col">
+				{pill_label && <span class="pill">{pill_label}</span>}
+				{title && <h2 class="cta-premium__title">{title}</h2>}
+				{subtitle && <p class="cta-premium__subtitle">{subtitle}</p>}
+
+				<form class="cta-premium__form" onsubmit="event.preventDefault();">
+					<div class="cta-premium__row">
+						<input type="text" class="cta-premium__input" placeholder={name_placeholder || "Tu nombre"} />
+						<input type="email" class="cta-premium__input" placeholder={email_placeholder || "Dirección de correo electrónico"} />
+					</div>
+					<div class="cta-premium__row">
+						<input type="tel" class="cta-premium__input" placeholder={phone_placeholder || "Número de teléfono"} />
+						<input type="text" class="cta-premium__input" placeholder={company_placeholder || "Nombre de la empresa"} />
+					</div>
+					<textarea class="cta-premium__textarea" rows={4} placeholder={message_placeholder || "Tu mensaje"}></textarea>
+					{!hide_button && (
+					<div class="cta-premium__btn-wrap">
+						<a href={button_url || "#"} class="cta-premium__btn">{button_label || "Programa una consulta gratuita"}</a>
+					</div>
+				)}
+				</form>
+			</div>
+
+			<!-- Right column: image + banner -->
+			<div class="cta-premium__image-col">
+				{image_url && (
+					<img src={image_url} alt="" class="cta-premium__img" />
+				)}
+				<div class="cta-premium__overlay-banner">
+					<div class="cta-premium__banner-inner">
+						{phone_icon && (
+							<iconify-icon icon={phone_icon} class="cta-premium__banner-icon"></iconify-icon>
+						)}
+						<div class="cta-premium__banner-text">
+							{phone_text ? (
+								phone_number ? (
+									<p set:html={phone_text.replace(phone_number, `<u>${phone_number}</u>`)}></p>
+								) : (
+									<p>{phone_text}</p>
+								)
+							) : (
+								<p>
+									Llámanos al <u>{phone_number || "(101) 500 0200"}</u> o rellena nuestro
+									formulario y nos pondremos en contacto contigo en un plazo de un día laborable.
+								</p>
+							)}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="cta-premium__newsletter">
+		<div class="container cta-premium__newsletter-inner">
+			<div class="cta-premium__newsletter-text">
+				<p class="cta-premium__newsletter-text-p">{newsletter_title || "Suscríbete a Execor Insights"}</p>
+				<p class="cta-premium__newsletter-text-p">{newsletter_desc || "Recibe las últimas perspectivas y análisis directamente en tu bandeja de entrada."}</p>
+			</div>
+			<form class="cta-premium__newsletter-form" onsubmit="event.preventDefault();">
+				<input type="text" class="cta-premium__newsletter-input" placeholder={newsletter_placeholder || "Tu dirección de correo electrónico"} />
+				<button type="submit" class="cta-premium__newsletter-btn" aria-label="Suscribirse">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M7 7h10v10"/><path d="M7 17L17 7"/>
+					</svg>
+				</button>
+			</form>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta-premium {
+		position: relative;
+		z-index: 10;
+		padding-bottom: 0;
+	}
+
+	.cta-premium__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-radius: 24px;
+		overflow: hidden;
+		margin-bottom: -2rem;
+	}
+
+	.cta-premium__form-col {
+		background: var(--color-surface-alt);
+		padding: 3.5rem 3rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		border-radius: 24px;
+		position: relative;
+		right: -2rem;
+		z-index: 2;
+	}
+
+	.pill {
+		display: inline-block;
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		color: var(--color-text);
+		text-transform: uppercase;
+		margin-bottom: 0.75rem;
+		border: 0.5px solid var(--color-border);
+		padding: 0.3rem 0.9rem;
+		border-radius: 100px;
+		width: fit-content;
+	}
+
+	.cta-premium__title {
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 300;
+		color: var(--color-primary);
+		margin: 0 0 0.75rem;
+		line-height: 1.15;
+	}
+
+	.cta-premium__subtitle {
+		font-size: 0.9rem;
+		color: var(--color-text-muted);
+		line-height: 1.6;
+		margin: 0 0 2rem;
+	}
+
+	.cta-premium__form {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.cta-premium__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+
+	.cta-premium__input {
+		width: 100%;
+		padding: 0.875rem 1rem;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		font-size: 0.875rem;
+		font-family: var(--font-body);
+		color: var(--color-text);
+		outline: none;
+		transition: border-color 0.2s ease;
+	}
+
+	.cta-premium__input::placeholder {
+		color: #9ca3af;
+	}
+
+	.cta-premium__input:focus {
+		border-color: var(--color-secondary);
+	}
+
+	.cta-premium__textarea {
+		width: 100%;
+		padding: 0.875rem 1rem;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		font-size: 0.875rem;
+		font-family: var(--font-body);
+		color: var(--color-text);
+		resize: vertical;
+		outline: none;
+		transition: border-color 0.2s ease;
+	}
+
+	.cta-premium__textarea::placeholder {
+		color: #9ca3af;
+	}
+
+	.cta-premium__textarea:focus {
+		border-color: var(--color-secondary);
+	}
+
+	.cta-premium__btn-wrap {
+		display: flex;
+		justify-content: flex-start;
+		margin-top: 0.5rem;
+	}
+
+	.cta-premium__btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.875rem 2rem;
+		background: var(--color-secondary);
+		color: #fff;
+		font-weight: 600;
+		font-size: 0.875rem;
+		border-radius: 100px;
+		text-decoration: none;
+		transition: all 0.3s ease;
+		white-space: nowrap;
+	}
+
+	.cta-premium__btn:hover {
+		background: var(--color-primary);
+		color: #fff;
+	}
+
+	/* Right column */
+	.cta-premium__image-col {
+		position: relative;
+		min-height: 600px;
+		overflow: hidden;
+		border-radius: 24px 0 0 24px;
+	}
+
+	.cta-premium__img {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		inset: 0;
+		object-fit: cover;
+	}
+
+	.cta-premium__banner-inner {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.cta-premium__overlay-banner {
+		position: absolute;
+		bottom: 1.5rem;
+		right: 1.5rem;
+		left: 4rem;
+		background: rgba(255, 255, 255, 0.85);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		border-radius: 100px;
+		padding: 1.25rem 1.5rem;
+	}
+
+	.cta-premium__banner-icon {
+		flex-shrink: 0;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: var(--color-secondary);
+		color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 1rem;
+		align-self: flex-start;
+		margin-top: 0.15rem;
+	}
+
+	.cta-premium__banner-text {
+		font-size: 0.8125rem;
+		color: var(--color-primary);
+		line-height: 1.5;
+		font-weight: 500;
+	}
+
+	.cta-premium__banner-text p {
+		margin: 0;
+	}
+
+	.cta-premium__banner-text u {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.cta-premium__newsletter-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		padding-top: 4.5rem;
+		padding-bottom: 7rem;
+	}
+
+	.cta-premium__newsletter {
+		background: var(--color-primary-light);
+		border-radius: 24px;
+		margin-inline: 0.5rem;
+		margin-bottom: -5rem;
+	}
+
+	.cta-premium__newsletter-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+
+	.cta-premium__newsletter-text-p {
+		font-size: 1rem;
+		font-weight: 600;
+		color: #fff;
+		margin: 0;
+		padding: 0;
+		line-height: 1.6;
+	}
+
+	.cta-premium__newsletter-form {
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+		max-width: 440px;
+		margin: 0 auto;
+		width: 100%;
+	}
+
+	.cta-premium__newsletter-input {
+		flex: 1;
+		padding: 0.75rem 1.5rem;
+		border-radius: 9999px;
+		border: none;
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-size: 0.875rem;
+		font-family: var(--font-body);
+		outline: none;
+	}
+
+	.cta-premium__newsletter-input::placeholder {
+		color: var(--color-text-muted);
+	}
+
+	.cta-premium__newsletter-btn {
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		border: none;
+		background: var(--color-bg);
+		color: var(--color-secondary);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: all 0.3s ease;
+	}
+
+	.cta-premium__newsletter-btn:hover {
+		background: var(--color-secondary);
+		color: #fff;
+	}
+
+	@media (min-width: 768px) {
+		.cta-premium__newsletter-inner {
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.cta-premium__newsletter-text {
+			align-items: flex-start;
+		}
+
+		.cta-premium__newsletter-form {
+			max-width: 400px;
+			margin: 0;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.cta-premium__grid {
+			grid-template-columns: 1fr;
+		}
+
+		.cta-premium__form-col {
+			padding: 2rem 1.5rem;
+		}
+
+		.cta-premium__row {
+			grid-template-columns: 1fr;
+		}
+
+		.cta-premium__image-col {
+			min-height: 400px;
+		}
+
+		.cta-premium__overlay-banner {
+			left: 1rem;
+			right: 1rem;
+			bottom: 1rem;
+			padding: 1rem;
+		}
+	}
+</style>

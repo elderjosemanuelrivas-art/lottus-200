@@ -1,0 +1,162 @@
+---
+const { headline, subheadline, items } = Astro.props.node;
+const cards = Array.isArray(items) && items.length > 0
+	? items.map((item: any) => ({
+			icon: item.icon ? `lucide:${item.icon}` : "lucide:layers",
+			title: item.title,
+			desc: item.description,
+		}))
+	: [];
+if (cards.length === 0) return;
+---
+
+<section class="philosophy section section--dark">
+	<div class="container">
+		<div class="philosophy__header">
+			{headline && <span class="philosophy__pill">{headline}</span>}
+			<h2 class="philosophy__heading">
+				<span class="philosophy__heading-main">
+					Strategic interventions that transform our clients' business
+				</span>
+				<span class="philosophy__heading-trayectoria">
+					Trajectory <span class="philosophy__heading-line" aria-hidden="true" />
+				</span>
+			</h2>
+		</div>
+		<div class="philosophy__grid">
+			{cards.map((card) => (
+				<div class="phil-card">
+					<iconify-icon icon={card.icon} width="28" height="28" class="phil-card__icon" aria-hidden="true" />
+					<h4 class="phil-card__title">{card.title}</h4>
+					<p class="phil-card__desc">{card.desc}</p>
+				</div>
+			))}
+		</div>
+	</div>
+	<svg class="philosophy__flap" width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<path d="M0 0 L 0 30 Q 0 60 20 54 L 200 0 Z" fill="var(--color-primary)" />
+	</svg>
+</section>
+
+<style>
+	.philosophy {
+		position: relative;
+		margin-inline: clamp(1rem, 4vw, 4rem);
+		margin-block: var(--section-py);
+		border-radius: 1.5rem;
+		padding-block: var(--section-py);
+	}
+
+	.philosophy.section {
+		padding-block: var(--section-py);
+	}
+
+	.philosophy__flap {
+		position: absolute;
+		bottom: -59px; /* Avoid 1px rendering gap */
+		left: 8%;
+		width: 200px;
+		height: 60px;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.philosophy__header {
+		margin-bottom: 4rem;
+		max-width: 800px; /* Wider to allow the text to flow like the image */
+	}
+
+	.philosophy__pill {
+		display: inline-flex;
+		align-items: center;
+		height: 30px;
+		padding: 0 0.875rem;
+		border: 1.5px solid rgba(255,255,255,0.2);
+		border-radius: 100px;
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: rgba(255,255,255,0.75);
+		margin-bottom: 1.5rem;
+	}
+
+	.philosophy__heading {
+		font-size: clamp(2rem, 4vw, 3.25rem); /* Larger font to match image */
+		font-weight: 400; /* Regular weight, not bold */
+		color: #fff;
+		line-height: 1.25;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		letter-spacing: -0.01em;
+	}
+
+	.philosophy__heading-main {
+		display: block;
+	}
+
+	.philosophy__heading-trayectoria {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+	}
+
+	.philosophy__heading-line {
+		display: inline-block;
+		width: 150px; /* Longer line */
+		height: 1.5px; /* Thinner line */
+		background: var(--color-secondary);
+		margin-top: 4px; /* Slight optical adjustment */
+	}
+
+	.philosophy__grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.25rem;
+	}
+
+	.phil-card {
+		background: rgba(255,255,255,0.06);
+		border: 1px solid rgba(255,255,255,0.12);
+		border-radius: 1.25rem;
+		padding: 2.25rem 1.75rem;
+		transition: background var(--transition), border-color var(--transition);
+	}
+
+	.phil-card:hover {
+		background: rgba(255,255,255,0.09);
+		border-color: rgba(255,255,255,0.22);
+	}
+
+	.phil-card__icon {
+		display: block;
+		color: var(--color-secondary);
+		margin-bottom: 1.75rem;
+	}
+
+	.phil-card__title {
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: #fff;
+		margin: 0 0 1rem;
+		line-height: 1.3;
+	}
+
+	.phil-card__desc {
+		font-size: 0.9375rem;
+		color: rgba(255,255,255,0.85);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	@media (max-width: 900px) {
+		.philosophy__grid { grid-template-columns: repeat(2, 1fr); }
+	}
+
+	@media (max-width: 600px) {
+		.philosophy__grid { grid-template-columns: 1fr; }
+	}
+</style>

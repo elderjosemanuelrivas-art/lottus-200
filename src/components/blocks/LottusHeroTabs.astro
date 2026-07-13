@@ -1,0 +1,372 @@
+---
+const { slides } = Astro.props.node;
+const items = Array.isArray(slides) ? slides : [];
+if (items.length === 0) return;
+---
+
+<section class="hero-tabs" aria-label="Hero">
+	<div class="hero-tabs__panels">
+		{items.map((slide: any, i: number) => (
+			<div
+				id={`tab-panel-${i}`}
+				role="tabpanel"
+				aria-labelledby={`tab-btn-${i}`}
+				class:list={["hero-tabs__panel", { "hero-tabs__panel--active": i === 0 }]}
+			>
+				{slide.background_image && (
+					<img
+						src={slide.background_image}
+						class="hero-tabs__panel-bg"
+						aria-hidden="true"
+					/>
+				)}
+				<div class="hero-tabs__overlay" aria-hidden="true" />
+				<div class="hero-tabs__panel-inner">
+					<div class="hero-tabs__content">
+						<div class="hero-tabs__heading">
+							<div class="hero-tabs__heading-row">
+								<span class="hero-tabs__line1">
+									{slide.heading_line1}
+								</span>
+								<div class="hero-tabs__divider" role="separator" aria-hidden="true" />
+							</div>
+							<h2 class="hero-tabs__line2">
+								{slide.heading_line2}
+							</h2>
+						</div>
+						{!slide.hide_button && (
+						<div class="hero-tabs__cta-group">
+							<a href={slide.button_url || "#"} class="btn-hero">
+								<span class="btn-hero__text">{slide.button_label || "Free Consultation"}</span>
+							</a>
+							<a href={slide.button_url || "#"} class="btn-hero-arrow" aria-label={slide.button_label || "Free Consultation"}>
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+								</svg>
+							</a>
+						</div>
+						)}
+				</div>
+				</div>
+			</div>
+		))}
+	</div>
+	<div class="hero-tabs__nav-bar">
+		<div class="container">
+			<div class="hero-tabs__nav" role="tablist" aria-label="Áreas de servicio">
+				{items.map((slide: any, i: number) => (
+					<button
+						role="tab"
+						aria-selected={i === 0 ? "true" : "false"}
+						aria-controls={`tab-panel-${i}`}
+						id={`tab-btn-${i}`}
+						class:list={["hero-tabs__tab", `hero-tabs__tab--${i}`, { "hero-tabs__tab--active": i === 0 }]}
+					>
+						{slide.tab_label}
+					</button>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const tabs = document.querySelectorAll<HTMLButtonElement>(".hero-tabs__tab");
+	const panels = document.querySelectorAll<HTMLElement>(".hero-tabs__panel");
+
+	tabs.forEach((tab, i) => {
+		tab.addEventListener("click", () => {
+			tabs.forEach((t) => {
+				t.setAttribute("aria-selected", "false");
+				t.classList.remove("hero-tabs__tab--active");
+			});
+			panels.forEach((p) => p.classList.remove("hero-tabs__panel--active"));
+			tab.setAttribute("aria-selected", "true");
+			tab.classList.add("hero-tabs__tab--active");
+			panels[i].classList.add("hero-tabs__panel--active");
+		});
+	});
+</script>
+
+<style>
+	.hero-tabs {
+		position: relative;
+		background: var(--color-primary);
+		color: #fff;
+		overflow: hidden;
+		border-radius: 24px;
+		margin: 1rem;
+	}
+
+	.hero-tabs__panels {
+		min-height: 92vh;
+	}
+
+	.hero-tabs__panel {
+		display: none;
+		height: 92vh;
+		position: relative;
+		background-color: var(--color-primary);
+	}
+
+	.hero-tabs__panel-bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 30%;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.hero-tabs__panel--active {
+		display: flex;
+		flex-direction: column;
+		animation: fadeIn 0.35s ease;
+	}
+
+	.hero-tabs__overlay {
+		display: none;
+	}
+
+	.hero-tabs__panel-inner {
+		position: relative;
+		z-index: 2;
+		flex: 1;
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		width: 100%;
+		padding-inline: clamp(1.5rem, 5vw, 5rem);
+		padding-block: 4rem 7rem;
+	}
+
+	.hero-tabs__content {
+		max-width: 580px;
+		text-align: left;
+		animation: fadeInUp 0.45s ease 0.05s both;
+	}
+
+	.hero-tabs__heading {
+		margin-bottom: 2.5rem;
+	}
+
+	.hero-tabs__heading-row {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.hero-tabs__line1 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 300;
+		color: #fff;
+		white-space: nowrap;
+		line-height: 1.15;
+	}
+
+	.hero-tabs__divider {
+		width: 120px;
+		flex-shrink: 0;
+		height: 2px;
+		background: var(--color-secondary);
+		border: none;
+		margin: 0;
+	}
+
+	.hero-tabs__line2 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		font-weight: 300;
+		color: #fff;
+		margin: 0;
+		line-height: 1.15;
+	}
+
+	.hero-tabs__cta-group {
+		display: inline-flex;
+		align-items: center;
+		gap: 0;
+		margin-top: -0.5rem;
+	}
+
+	.btn-hero {
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.btn-hero-arrow {
+		border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+	}
+
+	.btn-hero {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.625rem 1.125rem;
+		background: var(--color-primary);
+		color: #fff;
+		font-weight: 500;
+		font-size: 0.8125rem;
+		border-radius: 9999px;
+		text-decoration: none;
+		transition: all 0.3s ease;
+	}
+
+	.btn-hero__text::first-letter {
+		text-transform: uppercase;
+	}
+
+	.btn-hero-arrow {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		background: var(--color-primary);
+		color: #fff;
+		border-radius: 50%;
+		text-decoration: none;
+		transition: all 0.3s ease;
+	}
+
+	.btn-hero-arrow svg {
+		transition: all 0.3s ease;
+	}
+
+	.hero-tabs__cta-group:hover .btn-hero,
+	.hero-tabs__cta-group:hover .btn-hero-arrow {
+		background: var(--color-secondary);
+		color: #fff;
+	}
+
+	.hero-tabs__cta-group:hover .btn-hero-arrow svg {
+		stroke: #fff;
+	}
+
+	.hero-tabs__nav-bar {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		padding: 1.25rem 0;
+		z-index: 3;
+	}
+
+	.hero-tabs__nav {
+		display: flex;
+		gap: 16px;
+		border-radius: 12px;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.hero-tabs__nav::-webkit-scrollbar { display: none; }
+
+	.hero-tabs__tab {
+		flex: 1;
+		min-width: max-content;
+		padding: 18px 36px;
+		background: transparent;
+		border: none;
+		border-radius: 18px;
+		color: #000;
+		font-family: var(--font-body);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		cursor: pointer;
+		transition: all var(--transition);
+		text-align: left;
+		outline: none;
+	}
+
+	.hero-tabs__tab:focus-visible {
+		outline: none;
+	}
+
+	.hero-tabs__tab:hover {
+		background: var(--color-bg) !important;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		color: var(--color-primary);
+		border-color: var(--color-primary);
+	}
+
+	.hero-tabs__tab--0,
+	.hero-tabs__tab--1,
+	.hero-tabs__tab--2,
+	.hero-tabs__tab--3 {
+		background: rgba(255, 255, 255, 0.15);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		color: #000;
+	}
+
+	.hero-tabs__tab--active {
+		background: var(--color-bg) !important;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		color: var(--color-primary);
+		border-color: var(--color-primary);
+	}
+
+	@media (max-width: 768px) {
+		.hero-tabs__panel {
+			height: 100dvh;
+		}
+		.hero-tabs__panels {
+			min-height: 100dvh;
+		}
+		.hero-tabs__panel-inner {
+			padding-inline: 1.5rem;
+			padding-block: 3rem 8rem;
+		}
+		.hero-tabs__content {
+			max-width: 100%;
+		}
+		.hero-tabs__line1,
+		.hero-tabs__line2 {
+			font-size: clamp(1.5rem, 6vw, 2rem);
+			white-space: normal;
+		}
+		.hero-tabs__heading-row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+		.hero-tabs__divider {
+			width: 80px;
+		}
+		.btn-hero {
+			padding: 0.625rem 1.25rem;
+			font-size: 0.8125rem;
+		}
+		.btn-hero-arrow {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+		.hero-tabs__nav-bar {
+			padding: 0.75rem 0;
+		}
+		.hero-tabs__nav {
+			gap: 0.25rem;
+		}
+		.hero-tabs__tab {
+			padding: 0.75rem 1rem;
+			font-size: 10px;
+		}
+	}
+
+	@keyframes fadeIn {
+		from { opacity: 0; }
+		to { opacity: 1; }
+	}
+
+	@keyframes fadeInUp {
+		from { opacity: 0; transform: translateY(16px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+</style>

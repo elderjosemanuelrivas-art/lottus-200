@@ -1,0 +1,199 @@
+---
+const { items } = Astro.props.node;
+const list = Array.isArray(items) ? items : [];
+if (list.length === 0) return;
+---
+
+<section class="ind-section section">
+	<div class="container">
+		<div class="ind-header">
+			<span class="label-accent">Industries</span>
+			<h2 class="ind-heading">Our experience spans all<br/>sectors and challenges</h2>
+		</div>
+
+		<div class="ind-layout">
+			<div class="ind-chart">
+				<svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+					<g transform="translate(150, 160) scale(0.65) translate(-200, -200)">
+					<circle cx="200" cy="200" r="37.5" fill="none" stroke="#D1DAD8" stroke-width="0.75" />
+					<circle cx="200" cy="200" r="75" fill="none" stroke="#D1DAD8" stroke-width="0.75" />
+					<circle cx="200" cy="200" r="112.5" fill="none" stroke="#D1DAD8" stroke-width="0.75" />
+					<circle cx="200" cy="200" r="150" fill="none" stroke="#D1DAD8" stroke-width="1" />
+					<line x1="200" y1="200" x2="200" y2="50" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="306.1" y2="93.9" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="350" y2="200" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="306.1" y2="306.1" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="200" y2="350" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="93.9" y2="306.1" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="50" y2="200" stroke="#D1DAD8" stroke-width="0.5" />
+					<line x1="200" y1="200" x2="93.9" y2="93.9" stroke="#D1DAD8" stroke-width="0.5" />
+					<path d="M144.092056,101.831177 L197.318507,69.4164524 C209.798803,61.8159957 225.93974,64.3131447 235.539826,75.3296359 L278.050759,124.112675 C279.295455,125.541013 280.672655,126.848233 282.163907,128.016816 L340.536975,173.759454 C353.578345,183.979007 355.865879,202.835711 345.646326,215.877081 C345.322954,216.289743 344.988819,216.693858 344.644268,217.089008 L303.736462,264.004254 C297.555236,271.093212 288.407224,274.872998 279.024933,274.214592 L214.434897,269.681958 C210.465959,269.403436 206.481264,269.917181 202.712763,271.193287 L160.882441,285.358052 C146.115168,290.35861 130.090174,282.441123 125.089615,267.673849 C123.46342,262.871491 123.160616,257.7198 124.213016,252.76 L133.650695,208.281647 C134.21694,205.61302 134.41654,202.879627 134.243978,200.15705 L129.756168,129.351363 C129.051085,118.227042 134.571882,107.62893 144.092056,101.831177Z" fill="#B4E717" opacity="0.7" transform="translate(12, 33) scale(0.85)"></path>
+					<path d="M129.948876,96.1406173 C161.932635,108.207301 191.923677,114.580429 219.922,115.26 C246.647264,115.908671 273.42991,111.415239 300.269937,101.779702 L300.270008,101.779898 C306.507457,99.5400565 313.379658,102.780757 315.6195,109.018206 C316.274002,110.840845 316.47766,112.794813 316.213081,114.713245 C307.028953,181.206882 296.493232,229.463367 284.605594,259.482656 C273.401222,287.776525 255.963534,312.577319 232.292532,333.885037 L232.294453,333.887169 C227.369841,338.322353 219.782227,337.925592 215.347044,333.00098 C214.565947,332.133688 213.915561,331.157079 213.416433,330.102006 C197.293589,296.001611 181.129221,269.054065 164.922,249.26 C148.909506,229.703757 129.90575,213.527957 107.910735,200.732602 L107.910004,200.733859 C102.748035,197.732016 100.5786,191.391503 102.819705,185.856665 C106.214597,177.472524 108.915354,166.190299 110.922,152.01 C112.985421,137.428491 113.915933,122.601947 113.713535,107.530367 L113.71355,107.530367 C113.623958,100.903556 118.923421,95.4588349 125.550233,95.3692427 C127.051785,95.3489422 128.543808,95.6106589 129.948807,96.1407996Z" fill="#1C4B42" opacity="0.7" transform="translate(12, 33) scale(0.85)"></path>
+					<text x="200" y="30" text-anchor="middle" font-size="11" font-weight="400" fill="#777777">May</text>
+					<text x="325" y="82" text-anchor="start" font-size="11" font-weight="400" fill="#777777">June</text>
+					<text x="365" y="205" text-anchor="start" font-size="11" font-weight="400" fill="#777777">July</text>
+					<text x="325" y="325" text-anchor="start" font-size="11" font-weight="400" fill="#777777">August</text>
+					<text x="200" y="375" text-anchor="middle" font-size="11" font-weight="400" fill="#777777">January</text>
+					<text x="75" y="325" text-anchor="end" font-size="11" font-weight="400" fill="#777777">February</text>
+					<text x="35" y="205" text-anchor="end" font-size="11" font-weight="400" fill="#777777">March</text>
+					<text x="75" y="82" text-anchor="end" font-size="11" font-weight="400" fill="#777777">April</text>
+					<circle cx="60" cy="425" r="4" fill="#1C4B42" />
+					<text x="70" y="432" font-size="14" font-weight="400" fill="#1C4B42" letter-spacing="0.08em" text-transform="uppercase">Investments</text>
+					<circle cx="228" cy="425" r="4" fill="#B4E717" />
+					<text x="238" y="432" font-size="14" font-weight="400" fill="#1C4B42" letter-spacing="0.08em" text-transform="uppercase">Finance & economy</text>
+					</g>
+				</svg>
+			</div>
+
+			<div class="ind-list">
+				<ul class="ind-list__items">
+					{list.map((ind: any) => (
+						<li class="ind-list__item">
+							<a class="ind-list__row" href={ind.link_url || "#"}>
+								<span class="ind-list__name">{ind.name}</span>
+								<span class="ind-list__arrow" aria-hidden="true">
+									<iconify-icon icon="lucide:arrow-up-right" width="15" height="15" />
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<a href="#contact" class="btn btn-accent ind-list__cta">Discover more</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.ind-section { background: var(--color-bg); }
+
+	.ind-header {
+		margin-bottom: 2rem;
+		margin-left: -1.5rem;
+	}
+
+	.ind-layout {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.ind-chart {
+		margin-left: -1.5rem;
+	}
+
+	.ind-chart svg {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.ind-chart__legend {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.ind-legend-item {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.75rem;
+		font-weight: 400;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-primary);
+	}
+
+	.ind-legend-dot {
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		flex-shrink: 0;
+	}
+
+	.ind-legend-dot--dark { background: #1C4B42; }
+	.ind-legend-dot--lime { background: #B4E717; }
+
+	.ind-header .label-accent {
+		margin-bottom: 0.25rem;
+		color: var(--color-primary);
+		font-weight: 400;
+		border: 1px solid #ccc;
+		padding: 0.2rem 0.6rem;
+		display: inline-block;
+		border-radius: 100px;
+		font-size: 0.7rem;
+	}
+
+	.ind-heading {
+		font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+		font-weight: 800;
+		line-height: 1.2;
+		margin: 0;
+		color: var(--color-primary);
+	}
+
+	.ind-list__items {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 2rem;
+	}
+
+	.ind-list__item { border-top: 1px solid var(--color-border); }
+	.ind-list__item:last-child { border-bottom: 1px solid var(--color-border); }
+
+	.ind-list__row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1rem 0;
+		text-decoration: none;
+		color: var(--color-primary);
+		transition: color var(--transition);
+	}
+
+	.ind-list__row:hover { color: var(--color-primary-dark); }
+
+	.ind-list__row:hover .ind-list__arrow {
+		background: var(--color-secondary);
+		border-color: var(--color-secondary);
+		color: var(--color-primary);
+	}
+
+	.ind-list__name {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.ind-list__arrow {
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: 1.5px solid var(--color-border);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		color: var(--color-primary);
+		transition: background var(--transition), border-color var(--transition), color var(--transition);
+	}
+
+	.ind-list__cta {
+		display: inline-block;
+		border: none;
+		transition: background var(--transition), color var(--transition), transform var(--transition);
+	}
+
+	.ind-list__cta:hover {
+		background: var(--color-primary);
+		color: #fff;
+		transform: translateY(-2px);
+	}
+
+	@media (max-width: 900px) {
+		.ind-layout { grid-template-columns: 1fr; }
+	}
+</style>

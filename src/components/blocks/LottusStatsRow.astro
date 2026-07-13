@@ -1,0 +1,89 @@
+---
+const { stats } = Astro.props.node;
+const items = Array.isArray(stats) ? stats : [];
+if (items.length === 0) return;
+---
+
+<section class="stats-row section">
+	<div class="container">
+		<div class="stats-row__grid">
+			{items.map((stat: any, i: number) => {
+				const raw = stat.number ?? "";
+				// Only extract specific math/currency symbols as prefix/suffix so "mil millones" stays dark
+				const m = raw.match(/^([$>]?)(.*?)([+%]?)$/);
+				const prefix = m?.[1] ?? "";
+				const digits = m?.[2] ?? raw;
+				const suffix = m?.[3] ?? "";
+				return (
+				<div class="stats-row__item">
+					<div class="stats-row__badge">
+						{prefix && <span class="stats-row__special">{prefix}</span>}
+						<span class="stats-row__digits">{digits}</span>
+						{suffix && <span class="stats-row__special">{suffix}</span>}
+					</div>
+					<span class="stats-row__label">{stat.label}</span>
+				</div>
+				);
+			})}
+		</div>
+	</div>
+</section>
+
+<style>
+	.stats-row__grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.stats-row__item {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem; /* More space between box and label */
+		padding-left: 2rem;
+		padding-right: 1rem;
+		border-left: 1px solid rgba(0,0,0,0.06); /* Faint left border on ALL items */
+	}
+
+	.stats-row__item:first-child { 
+		/* Even first child has the left line in the image! */
+	}
+
+	.stats-row__badge {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.1em;
+		background: var(--color-surface); /* Light grey/off-white background, no border */
+		border-radius: 0.5rem;
+		padding: 0.5rem 1rem;
+		width: fit-content;
+		white-space: nowrap; /* Prevents text wrapping so all badges have identical heights */
+	}
+
+	.stats-row__digits {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 3vw, 2.25rem);
+		font-weight: 500; /* Regular/Medium weight */
+		color: var(--color-primary);
+		line-height: 1;
+	}
+
+	.stats-row__special {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 3vw, 2.25rem); /* Same size as digits */
+		font-weight: 500;
+		color: var(--color-tertiary); /* Accent color for special chars */
+		line-height: 1;
+	}
+
+	.stats-row__label {
+		font-size: 0.6875rem; /* Smaller label */
+		font-weight: 600; /* Semi-bold */
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--color-text-muted); /* Gray color for the label */
+	}
+
+	@media (max-width: 600px) {
+		.stats-row__grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+	}
+</style>

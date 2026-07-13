@@ -1,0 +1,26 @@
+---
+import { getEmDashEntry, getMenu, getSiteSettings } from "emdash";
+import MarketingBlocks from "../components/MarketingBlocks.astro";
+import Base from "../layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+const slug = Astro.params.slug;
+if (!slug || slug === "inicio") return Astro.redirect("/");
+
+const { entry: pages, cacheHint } = await getEmDashEntry("pages", "inicio");
+if (!pages) return Astro.redirect("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle, siteTagline } = resolveStarterSiteIdentity(await getSiteSettings());
+const menu = await getMenu("primary");
+
+const title = slug === "about" ? "About us" : slug;
+---
+
+<Base
+	title={`${title} — ${siteTitle}`}
+	description={siteTagline}
+	menu={menu}
+>
+	<MarketingBlocks value={pages.data.content} />
+</Base>

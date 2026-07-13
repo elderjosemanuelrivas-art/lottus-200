@@ -1,0 +1,86 @@
+---
+const { headline, subheadline, features } = Astro.props.node;
+const items = Array.isArray(features) ? features : [];
+---
+
+<section class="features-section section section--surface">
+	<div class="container">
+		{headline && <h2 class="features-section__headline">{headline}</h2>}
+		{subheadline && <p class="features-section__sub">{subheadline}</p>}
+
+		<div class="features-section__grid">
+			{items.map((item: any) => (
+				<article class="feature-card">
+					{item.icon && (
+						<div class="feature-card__icon">
+							<iconify-icon icon={item.icon} width="32" height="32"></iconify-icon>
+						</div>
+					)}
+					{item.title && <h3 class="feature-card__title">{item.title}</h3>}
+					{item.description && <p class="feature-card__desc">{item.description}</p>}
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.features-section {
+		text-align: center;
+	}
+
+	.features-section__headline {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		margin-bottom: 0.75rem;
+	}
+
+	.features-section__sub {
+		color: var(--color-text-muted);
+		max-width: 560px;
+		margin-inline: auto;
+		margin-bottom: 3rem;
+	}
+
+	.features-section__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 2rem;
+		text-align: left;
+	}
+
+	.feature-card {
+		background: var(--color-bg);
+		border-radius: var(--radius-lg);
+		padding: 2rem;
+		border: 1px solid var(--color-border);
+		transition: transform var(--transition), box-shadow var(--transition);
+	}
+
+	.feature-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+	}
+
+	.feature-card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		border-radius: var(--radius);
+		background: var(--color-secondary);
+		color: var(--color-primary);
+		margin-bottom: 1.25rem;
+	}
+
+	.feature-card__title {
+		font-size: 1.125rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.feature-card__desc {
+		font-size: 0.9375rem;
+		color: var(--color-text-muted);
+		line-height: 1.65;
+	}
+</style>

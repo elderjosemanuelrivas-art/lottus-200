@@ -1,0 +1,281 @@
+import { definePlugin } from "emdash";
+import type { PluginDefinition } from "emdash";
+
+const definition: PluginDefinition = {
+	id: "marketing-blocks",
+	version: "0.1.0",
+
+	admin: {
+		portableTextBlocks: [
+			{
+				type: "lottus.hero_tabs",
+				label: "Hero Tabs",
+				category: "Lottus",
+				description: "Hero tabs with title, subtitle and button",
+				fields: [
+					{
+						type: "repeater",
+						action_id: "slides",
+						label: "Slides",
+						item_label: "Slide",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "tab_label", label: "Tab label" },
+							{ type: "text_input", action_id: "heading_line1", label: "Heading line 1" },
+							{ type: "text_input", action_id: "heading_line2", label: "Heading line 2" },
+							{ type: "text_input", action_id: "background_image", label: "Background image URL" },
+							{ type: "text_input", action_id: "button_label", label: "Button text" },
+							{ type: "text_input", action_id: "button_url", label: "Button URL" },
+							{ type: "toggle", action_id: "hide_button", label: "Ocultar botón" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.about_cards",
+				label: "About Cards",
+				category: "Lottus",
+				description: "Three presentation cards with link",
+				fields: [
+					{ type: "text_input", action_id: "card_1_label", label: "Card 1 — Label" },
+					{ type: "text_input", action_id: "card_1_title", label: "Card 1 — Title" },
+					{ type: "text_input", action_id: "card_1_image", label: "Card 1 — Image URL" },
+					{ type: "text_input", action_id: "card_1_url", label: "Card 1 — URL" },
+					{ type: "toggle", action_id: "hide_card_1", label: "Card 1 — Ocultar enlace" },
+					{ type: "text_input", action_id: "card_2_label", label: "Card 2 — Label" },
+					{ type: "text_input", action_id: "card_2_title", label: "Card 2 — Title" },
+					{ type: "text_input", action_id: "card_2_image", label: "Card 2 — Image URL" },
+					{ type: "text_input", action_id: "card_2_url", label: "Card 2 — URL" },
+					{ type: "toggle", action_id: "hide_card_2", label: "Card 2 — Ocultar enlace" },
+					{ type: "text_input", action_id: "card_3_label", label: "Card 3 — Label" },
+					{ type: "text_input", action_id: "card_3_title", label: "Card 3 — Title" },
+					{ type: "text_input", action_id: "card_3_image", label: "Card 3 — Image URL" },
+					{ type: "text_input", action_id: "card_3_url", label: "Card 3 — URL" },
+					{ type: "toggle", action_id: "hide_card_3", label: "Card 3 — Ocultar enlace" },
+				],
+			},
+			{
+				type: "lottus.services",
+				label: "Services",
+				category: "Lottus",
+				description: "Service grid with icon",
+				fields: [
+					{ type: "text_input", action_id: "button_label", label: "Botón inferior: texto" },
+					{ type: "text_input", action_id: "button_url", label: "Botón inferior: URL" },
+					{ type: "toggle", action_id: "hide_bottom_button", label: "Ocultar botón inferior" },
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Services",
+						item_label: "Service",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "title", label: "Title" },
+							{ type: "text_input", action_id: "description", label: "Description", multiline: true },
+							{ type: "text_input", action_id: "image", label: "Background image URL" },
+							{ type: "text_input", action_id: "icon", label: "Icon (lucide:...)" },
+							{ type: "text_input", action_id: "link_url", label: "URL" },
+							{ type: "text_input", action_id: "button_label", label: "Texto del botón" },
+							{ type: "text_input", action_id: "button_url", label: "URL del botón" },
+							{ type: "toggle", action_id: "hide_button", label: "Ocultar botón de la card" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.philosophy",
+				label: "Philosophy",
+				category: "Lottus",
+				description: "Dark section with pill, heading and cards",
+				fields: [
+					{ type: "text_input", action_id: "headline", label: "Pill phrase" },
+					{ type: "text_input", action_id: "subheadline", label: "Main subtitle", multiline: true },
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Cards",
+						item_label: "Card",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "title", label: "Title" },
+							{ type: "text_input", action_id: "description", label: "Description", multiline: true },
+							{ type: "text_input", action_id: "icon", label: "Lucide icon (e.g. target)" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.stats_row",
+				label: "Stats Row",
+				category: "Lottus",
+				description: "Row of large statistics numbers",
+				fields: [
+					{
+						type: "repeater",
+						action_id: "stats",
+						label: "Stats",
+						item_label: "Stat",
+						min_items: 1,
+						max_items: 8,
+						fields: [
+							{ type: "text_input", action_id: "number", label: "Number (e.g. 500+)" },
+							{ type: "text_input", action_id: "label", label: "Label" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.image_cta",
+				label: "Image CTA",
+				category: "Lottus",
+				description: "Block with background image and call to action",
+				fields: [
+					{ type: "text_input", action_id: "image_url", label: "Background image URL" },
+					{ type: "text_input", action_id: "headline", label: "Headline" },
+					{ type: "text_input", action_id: "label", label: "Button text" },
+					{ type: "text_input", action_id: "url", label: "Button URL" },
+					{ type: "text_input", action_id: "icon", label: "Icon (lucide:...)" },
+					{ type: "toggle", action_id: "hide_button", label: "Ocultar botón" },
+				],
+			},
+			{
+				type: "lottus.industries",
+				label: "Industries",
+				category: "Lottus",
+				description: "Radar chart + industry list",
+				fields: [
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Industries",
+						item_label: "Industry",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "name", label: "Name" },
+							{ type: "text_input", action_id: "link_url", label: "URL" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.testimonials",
+				label: "Testimonials",
+				category: "Lottus",
+				description: "Testimonial cards with metric",
+				fields: [
+					{ type: "text_input", action_id: "section_label", label: "Section label" },
+					{ type: "text_input", action_id: "section_heading", label: "Section heading" },
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Testimonials",
+						item_label: "Testimonial",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "author_name", label: "Author name" },
+							{ type: "text_input", action_id: "author_title", label: "Role / Company" },
+							{ type: "text_input", action_id: "author_image", label: "Author photo URL" },
+							{ type: "text_input", action_id: "quote", label: "Quote", multiline: true },
+							{ type: "text_input", action_id: "metric", label: "Metric (e.g. 98%)" },
+							{ type: "text_input", action_id: "metric_label", label: "Metric label" },
+							{ type: "text_input", action_id: "headline", label: "Headline for metric card", multiline: true },
+							{ type: "text_input", action_id: "link_label", label: "Button text" },
+							{ type: "text_input", action_id: "link_url", label: "Button URL" },
+							{ type: "toggle", action_id: "hide_button", label: "Ocultar botón" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.insights",
+				label: "Insights",
+				category: "Lottus",
+				description: "Blog / post preview cards",
+fields: [
+					{ type: "text_input", action_id: "section_label", label: "Section label" },
+					{ type: "text_input", action_id: "section_heading", label: "Section heading" },
+					{ type: "text_input", action_id: "section_description", label: "Section description", multiline: true },
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Posts",
+						item_label: "Post",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "title", label: "Title" },
+							{ type: "text_input", action_id: "excerpt", label: "Excerpt", multiline: true },
+							{ type: "text_input", action_id: "featured_image", label: "Featured image URL" },
+							{ type: "text_input", action_id: "tag", label: "Tag (e.g. Financing)" },
+							{ type: "text_input", action_id: "link_url", label: "Link URL" },
+							{ type: "text_input", action_id: "button_label", label: "Texto del botón" },
+							{ type: "text_input", action_id: "button_url", label: "URL del botón" },
+							{ type: "toggle", action_id: "hide_button", label: "Ocultar botón de la card" },
+							{ type: "toggle", action_id: "hide_arrow", label: "Ocultar flecha" },
+						],
+					},
+					{ type: "text_input", action_id: "button_label", label: "Button text" },
+					{ type: "text_input", action_id: "button_url", label: "Button URL" },
+					{ type: "toggle", action_id: "hide_button", label: "Ocultar botón" },
+				],
+			},
+			{
+				type: "lottus.logo_marquee",
+				label: "Logo Marquee",
+				category: "Lottus",
+				description: "Client logo showcase / social proof",
+				fields: [
+					{ type: "text_input", action_id: "pill_label", label: "Pill label" },
+					{
+						type: "repeater",
+						action_id: "items",
+						label: "Logos",
+						item_label: "Logo",
+						min_items: 1,
+						fields: [
+							{ type: "text_input", action_id: "name", label: "Brand name" },
+							{ type: "text_input", action_id: "icon", label: "Icon (lucide:...)" },
+						],
+					},
+				],
+			},
+			{
+				type: "lottus.cta_banner",
+				label: "CTA Banner",
+				category: "Lottus",
+				description: "Contact form with image and banner",
+				fields: [
+					{ type: "text_input", action_id: "pill_label", label: "Pill label" },
+					{ type: "text_input", action_id: "title", label: "Title" },
+					{ type: "text_input", action_id: "subtitle", label: "Subtitle", multiline: true },
+					{ type: "text_input", action_id: "image_url", label: "Background image URL" },
+					{ type: "text_input", action_id: "phone_icon", label: "Phone icon (lucide:...)" },
+					{ type: "text_input", action_id: "phone_number", label: "Phone number" },
+					{ type: "text_input", action_id: "phone_text", label: "Banner text", multiline: true },
+					{ type: "text_input", action_id: "button_label", label: "Button text" },
+					{ type: "text_input", action_id: "button_url", label: "Button URL" },
+					{ type: "toggle", action_id: "hide_button", label: "Ocultar botón" },
+					{ type: "text_input", action_id: "name_placeholder", label: "Name input placeholder" },
+					{ type: "text_input", action_id: "email_placeholder", label: "Email input placeholder" },
+					{ type: "text_input", action_id: "phone_placeholder", label: "Phone input placeholder" },
+					{ type: "text_input", action_id: "company_placeholder", label: "Company input placeholder" },
+					{ type: "text_input", action_id: "message_placeholder", label: "Message input placeholder" },
+				],
+			},
+			{
+				type: "lottus.ticker",
+				label: "Ticker",
+				category: "Lottus",
+				description: "Animated horizontal scrolling text",
+				fields: [
+					{ type: "text_input", action_id: "text", label: "Text (separated by ·)", multiline: true },
+				],
+			},
+		],
+	},
+};
+
+export function createPlugin() {
+	return definePlugin(definition);
+}
+
+export default createPlugin;

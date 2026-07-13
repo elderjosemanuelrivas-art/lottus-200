@@ -1,0 +1,162 @@
+---
+const { headline, plans } = Astro.props.node;
+const items = Array.isArray(plans) ? plans : [];
+
+function splitLines(text: string | undefined): string[] {
+	if (!text) return [];
+	return text.split("\n").filter((l: string) => l.trim());
+}
+---
+
+<section class="pricing-section section section--surface">
+	<div class="container">
+		{headline && <h2 class="pricing-section__headline">{headline}</h2>}
+
+		<div class="pricing-section__grid">
+			{items.map((plan: any) => (
+				<article class="plan-card" data-highlighted={plan.highlighted ? "" : null}>
+					{plan.highlighted && <span class="plan-card__badge">Popular</span>}
+					{plan.name && <h3 class="plan-card__name">{plan.name}</h3>}
+					{(plan.price || plan.period) && (
+						<div class="plan-card__price-row">
+							{plan.price && <span class="plan-card__price">{plan.price}</span>}
+							{plan.period && <span class="plan-card__period">{plan.period}</span>}
+						</div>
+					)}
+					{plan.description && <p class="plan-card__desc">{plan.description}</p>}
+
+					{(() => {
+						const featureLines = splitLines(plan.features);
+						if (!featureLines.length) return null;
+						return (
+							<ul class="plan-card__features">
+								{featureLines.map((f: string) => (
+									<li class="plan-card__feature">{f}</li>
+								))}
+							</ul>
+						);
+					})()}
+
+					{plan.ctaLabel && (
+						<a
+							href={plan.ctaUrl || "#"}
+							class={`btn ${plan.highlighted ? "btn-accent" : "btn-outline"}`}
+						>
+							{plan.ctaLabel}
+						</a>
+					)}
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.pricing-section {
+		text-align: center;
+	}
+
+	.pricing-section__headline {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		margin-bottom: 3rem;
+	}
+
+	.pricing-section__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.plan-card {
+		position: relative;
+		background: var(--color-bg);
+		border-radius: var(--radius-lg);
+		padding: 2.5rem 2rem;
+		border: 1px solid var(--color-border);
+		display: flex;
+		flex-direction: column;
+		text-align: left;
+	}
+
+	.plan-card[data-highlighted] {
+		border-color: var(--color-secondary);
+		box-shadow: 0 0 0 2px var(--color-secondary);
+	}
+
+	.plan-card__badge {
+		display: inline-block;
+		align-self: flex-start;
+		background: var(--color-secondary);
+		color: var(--color-primary);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		padding: 0.25rem 0.75rem;
+		border-radius: var(--radius-btn);
+		margin-bottom: 1.25rem;
+	}
+
+	.plan-card__name {
+		font-size: 1.25rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.plan-card__price-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.25rem;
+		margin-bottom: 1rem;
+	}
+
+	.plan-card__price {
+		font-family: var(--font-display);
+		font-size: 2.25rem;
+		font-weight: 800;
+		color: var(--color-primary);
+	}
+
+	.plan-card__period {
+		font-size: 0.9375rem;
+		color: var(--color-text-muted);
+	}
+
+	.plan-card__desc {
+		font-size: 0.875rem;
+		color: var(--color-text-muted);
+		margin-bottom: 1.5rem;
+		line-height: 1.6;
+	}
+
+	.plan-card__features {
+		list-style: none;
+		margin-bottom: 2rem;
+		flex: 1;
+	}
+
+	.plan-card__feature {
+		position: relative;
+		padding: 0.5rem 0 0.5rem 1.5rem;
+		font-size: 0.9375rem;
+		color: var(--color-text);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.plan-card__feature:last-child {
+		border-bottom: none;
+	}
+
+	.plan-card__feature::before {
+		content: "✓";
+		position: absolute;
+		left: 0;
+		color: var(--color-secondary);
+		font-weight: 700;
+	}
+
+	.plan-card .btn {
+		text-align: center;
+		justify-content: center;
+	}
+</style>

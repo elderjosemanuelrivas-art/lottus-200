@@ -1,0 +1,93 @@
+---
+const { pill_label, items } = Astro.props.node;
+const list = Array.isArray(items) ? items : [];
+if (list.length === 0) return;
+---
+
+<section class="logo-marquee">
+	<div class="container">
+		<div class="logo-marquee__divider">
+			<span class="logo-marquee__pill">{pill_label || "EMPODERANDO A NUESTROS CLIENTES"}</span>
+		</div>
+		<div class="logo-marquee__grid">
+			{list.map((item: any) => (
+				<div class="logo-marquee__item">
+					{item.icon && <iconify-icon icon={item.icon}></iconify-icon>}
+					<span>{item.name}</span>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.logo-marquee {
+		padding: 0 0 1rem;
+	}
+
+	.logo-marquee__divider {
+		position: relative;
+		border-top: 1px solid var(--color-border);
+		margin-top: 2rem;
+	}
+
+	.logo-marquee__pill {
+		position: absolute;
+		left: 50%;
+		top: -0.75rem;
+		transform: translateX(-50%);
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 100px;
+		padding: 0.35rem 1.25rem;
+		font-size: 0.65rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		color: var(--color-primary);
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.logo-marquee__grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2rem;
+		padding: 4rem 0;
+		align-items: center;
+		justify-items: center;
+	}
+
+	.logo-marquee__item {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		opacity: 0.85;
+		color: var(--color-primary);
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		font-weight: 500;
+		white-space: nowrap;
+		transition: opacity 0.2s ease;
+	}
+
+	.logo-marquee__item:hover {
+		opacity: 1;
+	}
+
+	.logo-marquee__item iconify-icon {
+		font-size: 1.25rem;
+		flex-shrink: 0;
+	}
+
+	@media (min-width: 640px) {
+		.logo-marquee__grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.logo-marquee__grid {
+			grid-template-columns: repeat(6, 1fr);
+		}
+	}
+</style>

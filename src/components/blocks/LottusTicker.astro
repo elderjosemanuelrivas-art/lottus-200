@@ -1,0 +1,53 @@
+---
+const { text } = Astro.props.node;
+const items = text
+	? [...text.split("·").map((s: string) => s.trim()), ...text.split("·").map((s: string) => s.trim())]
+	: [];
+if (items.length === 0) return;
+---
+
+<div class="ticker" aria-hidden="true">
+	<div class="ticker__track">
+		{items.map((item: string) => (
+			<span class="ticker__item">{item}<span class="ticker__sep" aria-hidden="true">·</span></span>
+		))}
+	</div>
+</div>
+
+<style>
+	.ticker {
+		background: var(--color-secondary);
+		overflow: hidden;
+		padding-block: 0.875rem;
+		white-space: nowrap;
+	}
+
+	.ticker__track {
+		display: inline-flex;
+		gap: 0;
+		animation: ticker-scroll 24s linear infinite;
+	}
+
+	.ticker__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.25rem;
+		padding-inline: 1.25rem;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 0.9375rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #fff;
+	}
+
+	.ticker__sep {
+		color: #fff;
+		opacity: 0.4;
+	}
+
+	@keyframes ticker-scroll {
+		from { transform: translateX(0); }
+		to { transform: translateX(-50%); }
+	}
+</style>

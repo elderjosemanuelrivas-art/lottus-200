@@ -1,0 +1,392 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Exported Seed",
+		"description": "Exported from existing EmDash database"
+	},
+	"settings": {
+		"title": "Lottus Consulting",
+		"tagline": "Seguridad, Calidad y Automatización para tu empresa."
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"defaultLocale": "en",
+	"taxonomies": [
+		{
+			"id": "tax:category",
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			]
+		},
+		{
+			"id": "tax:tag",
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			]
+		}
+	],
+	"menus": [
+		{
+			"id": "menu:primary",
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				}
+			]
+		}
+	],
+	"widgetAreas": [],
+	"content": {
+		"pages": [
+			{
+				"id": "pages:inicio",
+				"slug": "inicio",
+				"status": "published",
+				"data": {
+					"title": "Home",
+					"content": [
+						{
+							"slides": [
+								{
+									"tab_label": "SST",
+									"heading_line1": "Seguridad que protege ",
+									"heading_line2": "confianza que impulsa",
+									"background_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1364057902.jpg",
+									"button_label": "Free Consultation",
+									"button_url": "#form"
+								},
+								{
+									"tab_label": "Calidad",
+									"heading_line1": "Calidad que impulsa",
+									"heading_line2": "la excelencia",
+									"background_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1483243663.jpg",
+									"button_label": "Free Consultation",
+									"button_url": "#form"
+								},
+								{
+									"tab_label": "Gestión de Calidad",
+									"heading_line1": "Gestión que impulsa",
+									"heading_line2": "la mejora continua",
+									"background_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-2149615639.jpg",
+									"button_label": "Free Consultation",
+									"button_url": "#form"
+								},
+								{
+									"tab_label": "Automatización",
+									"heading_line1": "Automatización que impulsa",
+									"heading_line2": "la eficiencia",
+									"background_image": " https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80",
+									"button_label": "Free Consultation",
+									"button_url": "#form"
+								}
+							],
+							"_type": "lottus.hero_tabs",
+							"_key": "b4cexnnu7",
+							"id": ""
+						},
+						{
+							"card_1_label": "Seguridad y Salud",
+							"card_1_title": "Protegemos lo más importante: la salud y seguridad de las personas en el trabajo como prioridad total.",
+							"card_1_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1441231058-1.jpg",
+							"card_1_url": "#sst",
+							"card_2_label": "Calidad y Excelencia",
+							"card_2_title": "Impulsamos una cultura de calidad para hacer cada proceso más eficiente, organizado y enfocado en la excelencia.",
+							"card_2_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1474128783-1.jpg",
+							"card_2_url": "#calidad",
+							"card_3_label": "Automatización e Innovación",
+							"card_3_title": "Transformamos procesos con soluciones digitales para una organización más ágil, inteligente y preparada para el futuro.",
+							"card_3_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1387035425.jpg",
+							"card_3_url": "#automatizacion",
+							"_type": "lottus.about_cards",
+							"_key": "91c8xbkhk",
+							"id": ""
+						},
+						{
+							"items": [
+								{
+									"title": "SST",
+									"description": "Nuestro compromiso es claro: mantener la salud y seguridad de las personas en el trabajo. Promovemos espacios seguros, capacitaciones constantes y el uso adecuado del equipo de protección para que cada persona pueda trabajar con tranquilidad y regresar a casa sana y segura cada día.",
+									"image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-2170384534-1.jpg",
+									"icon": "lucide:shield",
+									"link_url": "#sst",
+									"button_label": "Ver más",
+									"button_url": "#sst"
+								},
+								{
+									"title": "CALIDAD",
+									"description": "Impulsamos una cultura de calidad que nos permite trabajar de forma más eficiente, organizada y enfocada en la excelencia, mejorando continuamente cada proceso, servicio y resultado para generar confianza y una mejor experiencia para las personas.",
+									"image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-2065938875-1.jpg",
+									"icon": "lucide:target",
+									"link_url": "#calidad",
+									"button_label": "Ver más",
+									"button_url": "#calidad"
+								},
+								{
+									"title": "GESTIÓN DE CALIDAD",
+									"description": "Nuestra visión es clara: impulsar una gestión de calidad que nos permita trabajar de forma más eficiente, organizada e innovadora. Fortalecemos el desarrollo organizacional, optimizamos procesos y promovemos la mejora continua.",
+									"image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1215205229-1.jpg",
+									"icon": "lucide:bar-chart-3",
+									"link_url": "#gestion-calidad",
+									"button_label": "Ver más",
+									"button_url": "#gestion-calidad"
+								},
+								{
+									"title": "AUTOMATIZACIÓN",
+									"description": "Impulsamos la automatización para trabajar de forma más ágil, eficiente e inteligente. Simplificamos procesos y optimizamos tiempos con soluciones digitales que fortalecen la productividad y facilitan la toma de decisiones.",
+									"image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/gettyimages-1848417745-1024x1024-1.jpg",
+									"icon": "lucide:bot",
+									"link_url": "#automatizacion",
+									"button_label": "Ver más",
+									"button_url": "#automatizacion"
+								}
+							],
+							"_type": "lottus.services",
+							"_key": "r0rpnmikl",
+							"id": "",
+							"button_label": "Ver todos los servicios",
+							"button_url": "#contacto",
+							"hide_bottom_button": false
+						},
+						{
+							"headline": "¿Cómo trabajamos?",
+							"subheadline": "Intervenciones estratégicas que transforman la trayectoria empresarial de nuestros clientes",
+							"items": [
+								{
+									"title": "Cumplimiento y Prevención",
+									"description": "Identificamos riesgos, aplicamos normas y damos seguimiento continuo para prevenir y mejorar constantemente, garantizando espacios seguros y el bienestar de las personas.",
+									"icon": "clipboard-check"
+								},
+								{
+									"title": "Desarrollo Organizacional",
+									"description": "Fortalecemos la estructura, cultura y talento humano para crear equipos más preparados, alineados y enfocados en el crecimiento continuo de la organización.",
+									"icon": "users"
+								},
+								{
+									"title": "Mejora Continua",
+									"description": "Optimizamos procesos para trabajar de forma ágil, eficiente y ordenada, impulsando la innovación y resultados de mayor calidad de manera constante.",
+									"icon": "trending-up"
+								},
+								{
+									"title": "Automatización e Innovación",
+									"description": "Integramos herramientas digitales y soluciones tecnológicas que simplifican tareas, reducen errores y optimizan el flujo de trabajo para una organización más inteligente.",
+									"icon": "bot"
+								}
+							],
+							"_type": "lottus.philosophy",
+							"_key": "606lj01lf",
+							"id": ""
+						},
+						{
+							"stats": [
+								{
+									"number": "15+",
+									"label": "Años de experiencia"
+								},
+								{
+									"number": "500+",
+									"label": "Empresas certificadas"
+								},
+								{
+									"number": "98%",
+									"label": "Clientes satisfechos"
+								},
+								{
+									"number": "50+",
+									"label": "Profesionales capacitados"
+								}
+							],
+							"_type": "lottus.stats_row",
+							"_key": "xzyv1n9ma",
+							"id": ""
+						},
+						{
+							"image_url": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1394467242.jpg",
+							"headline": "Ayudamos a las empresas a proteger su capital humano, optimizar su calidad e impulsar la automatización para un futuro más eficiente.",
+							"label": "Schedule a meeting",
+							"icon": "lucide:bar-chart-2",
+							"_type": "lottus.image_cta",
+							"_key": "5s05jslw4",
+							"id": "#contact"
+						},
+						{
+							"section_label": "Casos de éxito",
+							"section_heading": "Lo que dicen nuestros clientes",
+							"items": [
+								{
+									"author_name": "Carlos Mendoza",
+									"author_title": "Director de Operaciones, ConstructoraMX",
+									"author_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1450789100.jpg",
+									"quote": "Gracias a Lottus logramos reducir significativamente los incidentes laborales en nuestras obras. Su enfoque en SST nos permitió crear espacios de trabajo más seguros y un equipo mucho más consciente de la prevención.",
+									"metric": "60%",
+									"metric_label": "Reducción de incidentes",
+									"headline": "Reducción del 60% en incidentes laborales gracias a SST",
+									"link_label": "Leer historia completa",
+									"link_url": "#"
+								},
+								{
+									"author_name": "María Fernanda López",
+									"author_title": "Gerente de Calidad, IndustriasABC",
+									"author_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/pexels-rdne-7821936.jpg",
+									"quote": "El equipo de Lottus transformó nuestra gestión de calidad. Con su metodología de mejora continua logramos optimizar procesos que parecían imposibles de mejorar. Hoy somos una organización más eficiente y ordenada.",
+									"metric": "40%",
+									"metric_label": "Mejora en eficiencia",
+									"headline": "Incremento del 40% en eficiencia operativa con Calidad",
+									"link_label": "Leer historia completa",
+									"link_url": "#"
+								},
+								{
+									"author_name": "Roberto García",
+									"author_title": "CEO, LogiTech Solutions",
+									"author_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1360494581.jpg",
+									"quote": "La automatización que implementó Lottus en nuestros procesos nos permitió reducir tiempos muertos y enfocar a nuestro equipo en tareas de alto valor. Una transformación digital que realmente marcó la diferencia.",
+									"metric": "80%",
+									"metric_label": "Procesos automatizados",
+									"headline": "Automatización del 80% de procesos con Lottus",
+									"link_label": "Leer historia completa",
+									"link_url": "#"
+								}
+							],
+							"_type": "lottus.testimonials",
+							"_key": "wbnvht9e9",
+							"id": ""
+						},
+						{
+							"section_label": "PERSPECTIVAS",
+							"section_heading": "Nuestras últimas perspectivas",
+							"section_description": "Información clave, análisis de expertos y tendencias en seguridad laboral, calidad y automatización para líderes que buscan transformar sus organizaciones.",
+							"items": [
+								{
+									"title": "Claves para implementar una cultura de seguridad laboral en tu empresa",
+									"excerpt": "Descubre cómo construir un entorno de trabajo seguro y saludable, reduciendo riesgos y promoviendo el bienestar de tu equipo a través de estrategias efectivas de SST.",
+									"featured_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1313460596.jpg",
+									"tag": "SST",
+									"link_url": "#",
+									"button_label": "Leer más",
+									"button_url": "#",
+									"hide_arrow": false
+								},
+								{
+									"title": "Cómo la automatización está transformando la gestión de calidad empresarial",
+									"excerpt": "Exploramos cómo las herramientas digitales y la automatización están revolucionando los procesos de calidad, optimizando tiempos y llevando la eficiencia operativa al siguiente nivel.",
+									"featured_image": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-1498516652.jpg",
+									"tag": "AUTOMATIZACIÓN",
+									"link_url": "#",
+									"button_label": "Leer más",
+									"button_url": "#",
+									"hide_arrow": false
+								}
+							],
+							"button_label": "Más perspectivas",
+							"_type": "lottus.insights",
+							"_key": "120u10wk3",
+							"id": ""
+						},
+						{
+							"pill_label": "EMPRESAS QUE CONFÍAN EN NOSOTROS",
+							"items": [
+								{
+									"name": "Constructora del Norte",
+									"icon": ""
+								},
+								{
+									"name": "IndustrialPlus",
+									"icon": ""
+								},
+								{
+									"name": "LogiMex",
+									"icon": ""
+								},
+								{
+									"name": "Grupo Energético",
+									"icon": ""
+								},
+								{
+									"name": "SaludCorp",
+									"icon": ""
+								},
+								{
+									"name": "Qualitas",
+									"icon": ""
+								}
+							],
+							"_type": "lottus.logo_marquee",
+							"_key": "c66swd1rt",
+							"id": ""
+						},
+						{
+							"pill_label": "AGENDA UNA CONSULTA",
+							"title": "Hablemos",
+							"subtitle": "Déjanos tu información y nuestro equipo de expertos en SST, calidad y automatización se pondrá en contacto contigo en menos de 24 horas.",
+							"image_url": "https://finovate.vamtam.com/wp-content/uploads/2025/02/GettyImages-2161896288.jpg",
+							"phone_icon": "lucide:phone",
+							"phone_number": "(101) 500 0200",
+							"phone_text": "Llámanos al (101) 500 0200 o rellena nuestro formulario y descubre cómo podemos ayudarte a transformar tu organización.",
+							"button_label": "Programa una consulta gratuita",
+							"button_url": "#",
+							"name_placeholder": "Tu nombre",
+							"email_placeholder": "Dirección de correo electrónico",
+							"phone_placeholder": "Número de teléfono",
+							"company_placeholder": "Nombre de la empresa",
+							"message_placeholder": "Cuéntanos en qué área necesitas apoyo",
+							"newsletter_title": "Suscríbete a Lottus Insights",
+							"newsletter_desc": "Recibe las últimas perspectivas en SST, calidad y automatización directamente en tu bandeja de entrada.",
+							"newsletter_placeholder": "Tu dirección de correo electrónico",
+							"newsletter_btn": "Suscribirse",
+							"_type": "lottus.cta_banner",
+							"_key": "jvu4rxzax",
+							"id": ""
+						},
+						{
+							"_type": "block",
+							"_key": "pnclxlfzq",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a57kupzfq",
+									"text": ""
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

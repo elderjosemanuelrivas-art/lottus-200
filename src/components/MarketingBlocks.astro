@@ -1,0 +1,38 @@
+---
+import { PortableText } from "emdash/ui";
+import LottusHeroTabs from "./blocks/LottusHeroTabs.astro";
+import LottusAboutCards from "./blocks/LottusAboutCards.astro";
+import LottusServices from "./blocks/LottusServices.astro";
+import LottusPhilosophy from "./blocks/LottusPhilosophy.astro";
+import LottusStatsRow from "./blocks/LottusStatsRow.astro";
+import LottusImageCta from "./blocks/LottusImageCta.astro";
+import LottusIndustries from "./blocks/LottusIndustries.astro";
+import LottusTestimonials from "./blocks/LottusTestimonials.astro";
+import LottusInsights from "./blocks/LottusInsights.astro";
+import LottusCtaBanner from "./blocks/LottusCtaBanner.astro";
+import LottusLogoMarquee from "./blocks/LottusLogoMarquee.astro";
+import LottusTicker from "./blocks/LottusTicker.astro";
+
+interface Props {
+	value: any[] | undefined | null;
+}
+
+const { value } = Astro.props;
+
+const types: Record<string, any> = {
+	"lottus.hero_tabs": LottusHeroTabs,
+	"lottus.about_cards": LottusAboutCards,
+	"lottus.services": LottusServices,
+	"lottus.philosophy": LottusPhilosophy,
+	"lottus.stats_row": LottusStatsRow,
+	"lottus.image_cta": LottusImageCta,
+	"lottus.industries": LottusIndustries,
+	"lottus.testimonials": LottusTestimonials,
+	"lottus.insights": LottusInsights,
+	"lottus.logo_marquee": LottusLogoMarquee,
+	"lottus.cta_banner": LottusCtaBanner,
+	"lottus.ticker": LottusTicker,
+};
+---
+
+<PortableText value={value} components={{ type: types }} />

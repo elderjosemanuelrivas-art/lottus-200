@@ -1,0 +1,67 @@
+---
+const { headline, subheadline, primaryCtaLabel, primaryCtaUrl, secondaryCtaLabel, secondaryCtaUrl, centered } = Astro.props.node;
+---
+
+<section class="hero-section section">
+	<div class="container hero-section__inner" data-centered={centered ? "" : null}>
+		{headline && <h1 class="hero-section__title">{headline}</h1>}
+		{subheadline && <p class="hero-section__sub">{subheadline}</p>}
+		{(primaryCtaLabel || secondaryCtaLabel) && (
+			<div class="hero-section__actions">
+				{primaryCtaLabel && (
+					<a href={primaryCtaUrl || "#"} class="btn btn-accent">{primaryCtaLabel}</a>
+				)}
+				{secondaryCtaLabel && (
+					<a href={secondaryCtaUrl || "#"} class="btn btn-outline-light">{secondaryCtaLabel}</a>
+				)}
+			</div>
+		)}
+	</div>
+</section>
+
+<style>
+	.hero-section {
+		background: var(--color-primary);
+		color: #fff;
+		padding-block: 6rem;
+	}
+
+	.hero-section__inner {
+		max-width: 720px;
+	}
+
+	.hero-section__inner[data-centered] {
+		text-align: center;
+		margin-inline: auto;
+	}
+
+	.hero-section__title {
+		font-size: clamp(2.25rem, 5vw, 3.75rem);
+		font-weight: 800;
+		color: #fff;
+		line-height: 1.1;
+		margin-bottom: 1.25rem;
+	}
+
+	.hero-section__sub {
+		font-size: 1.125rem;
+		color: rgba(255, 255, 255, 0.7);
+		line-height: 1.7;
+		margin-bottom: 2rem;
+		max-width: 600px;
+	}
+
+	.hero-section__inner[data-centered] .hero-section__sub {
+		margin-inline: auto;
+	}
+
+	.hero-section__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.hero-section__inner[data-centered] .hero-section__actions {
+		justify-content: center;
+	}
+</style>

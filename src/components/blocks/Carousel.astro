@@ -1,0 +1,168 @@
+---
+const { headline, slides, autoplay } = Astro.props.node;
+const items = Array.isArray(slides) ? slides : [];
+const slideCount = items.length;
+---
+
+<section class="carousel-section section">
+	<div class="container">
+		{headline && <h2 class="carousel-section__headline">{headline}</h2>}
+	</div>
+
+	<div class="carousel" data-autoplay={autoplay ? "true" : "false"}>
+		<div class="carousel__track">
+			{items.map((slide: any, i: number) => (
+				<div class="carousel__slide" id={`carousel-slide-${i}`} role="group" aria-roledescription="slide" aria-label={`Slide ${i + 1} of ${slideCount}`}>
+					{slide.imageUrl && (
+						<img
+							src={slide.imageUrl}
+							alt={slide.alt || ""}
+							class="carousel__img"
+							loading={i === 0 ? "eager" : "lazy"}
+						/>
+					)}
+					{slide.caption && (
+						<div class="carousel__caption">
+							<p>{slide.caption}</p>
+						</div>
+					)}
+				</div>
+			))}
+		</div>
+
+		{slideCount > 1 && (
+			<nav class="carousel__dots" aria-label="Slide navigation">
+				{items.map((_: any, i: number) => (
+					<a
+						href={`#carousel-slide-${i}`}
+						class="carousel__dot"
+						aria-label={`Go to slide ${i + 1}`}
+					></a>
+				))}
+			</nav>
+		)}
+	</div>
+</section>
+
+<script>
+	const carousel = document.querySelector(".carousel") as HTMLElement | null;
+	if (carousel && carousel.dataset.autoplay === "true") {
+		const track = carousel.querySelector(".carousel__track") as HTMLElement;
+		const dots = carousel.querySelectorAll(".carousel__dot");
+		let index = 0;
+
+		const scrollTo = (i: number) => {
+			const slide = track.children[i] as HTMLElement;
+			if (slide) {
+				slide.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+			}
+		};
+
+		const advance = () => {
+			index = (index + 1) % dots.length;
+			scrollTo(index);
+		};
+
+		let interval = setInterval(advance, 5000);
+
+		track.addEventListener("scroll", () => {
+			const scrollLeft = track.scrollLeft;
+			const slideWidth = track.children[0]?.clientWidth || 1;
+			index = Math.round(scrollLeft / slideWidth);
+		});
+
+		track.addEventListener("pointerdown", () => clearInterval(interval));
+		track.addEventListener("pointerup", () => {
+			clearInterval(interval);
+			interval = setInterval(advance, 5000);
+		});
+	}
+</script>
+
+<style>
+	.carousel-section__headline {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+		text-align: center;
+		margin-bottom: 2rem;
+	}
+
+	.carousel {
+		position: relative;
+		max-width: var(--container);
+		margin-inline: auto;
+	}
+
+	.carousel__track {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+	}
+
+	.carousel__track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.carousel__slide {
+		flex: 0 0 100%;
+		scroll-snap-align: start;
+		position: relative;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	.carousel__img {
+		width: 100%;
+		height: 400px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.carousel__caption {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+		padding: 2rem 1.5rem 1.5rem;
+		color: #fff;
+	}
+
+	.carousel__caption p {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	.carousel__dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 1.25rem 0 0;
+	}
+
+	.carousel__dot {
+		display: block;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--color-border);
+		transition: background var(--transition), transform var(--transition);
+	}
+
+	.carousel__dot:hover {
+		background: var(--color-secondary);
+		transform: scale(1.3);
+	}
+
+	.carousel__dot:target {
+		background: var(--color-secondary);
+	}
+
+	@media (max-width: 768px) {
+		.carousel__img {
+			height: 260px;
+		}
+	}
+</style>

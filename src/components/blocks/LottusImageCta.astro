@@ -1,0 +1,144 @@
+---
+const { image_url, headline, label, url, icon, hide_button } = Astro.props.node;
+---
+
+<section class="image-cta">
+	<div class="image-cta__inner">
+		{image_url
+			? <img src={image_url} class="image-cta__bg" alt="" />
+			: <div class="image-cta__bg-ph" aria-hidden="true" />
+		}
+		
+		<div class="image-cta__icon-badge">
+			<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<rect x="4" y="13" width="3.5" height="7" rx="0.5" />
+				<rect x="10.25" y="9" width="3.5" height="11" rx="0.5" />
+				<rect x="16.5" y="5" width="3.5" height="15" rx="0.5" />
+				<path d="M1 12 C 5 12 11 8 16 3.5 L 16 7 L 22 1 L 15 1 L 15 4 C 10 8 4 10 1 10 Z" />
+			</svg>
+		</div>
+
+		<div class="image-cta__content">
+			<h2 class="image-cta__headline">
+				{headline || "Helping breakthrough innovators<br/>scale with purpose"}
+			</h2>
+			{label && !hide_button && (
+				<div class="image-cta__actions">
+					<a href={url || "#"} class="btn btn-accent image-cta__btn">{label}</a>
+					<a href={url || "#"} class="image-cta__arrow-btn" aria-label="Go">
+						<iconify-icon icon="lucide:arrow-up-right" width="20" height="20" />
+					</a>
+				</div>
+			)}
+		</div>
+	</div>
+</section>
+
+<style>
+	.image-cta {
+		padding-inline: clamp(1rem, 4vw, 4rem);
+		padding-bottom: var(--section-py);
+	}
+
+	.image-cta__inner {
+		position: relative;
+		border-radius: 1.5rem;
+		overflow: hidden;
+		min-height: 460px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+	}
+
+	.image-cta__bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.image-cta__bg-ph {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+	}
+
+	.image-cta__icon-badge {
+		position: absolute;
+		top: 2rem;
+		left: 2rem;
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		background: var(--color-surface-alt); /* Light stone/beige color matching the image */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--color-primary); /* Dark green icon */
+	}
+
+	.image-cta__content {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 2.5rem;
+		flex-wrap: wrap;
+	}
+
+	.image-cta__headline {
+		font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+		font-weight: 400;
+		color: #ffffff;
+		margin: 0;
+		max-width: 800px;
+		line-height: 1.25;
+		text-align: left;
+		text-shadow: 0 4px 12px rgba(0,0,0,0.4); /* Stronger shadow for readability against image */
+	}
+
+	.image-cta__actions {
+		display: flex;
+		align-items: center;
+		gap: 0;
+		flex-shrink: 0;
+	}
+
+	.image-cta__btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.9375rem;
+		border: none;
+	}
+
+	.image-cta__arrow-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: var(--color-secondary);
+		color: #fff;
+		transition: background var(--transition), color var(--transition), opacity var(--transition);
+		margin-left: -4px;
+	}
+
+	.image-cta__actions:hover .image-cta__btn,
+	.image-cta__actions:hover .image-cta__arrow-btn {
+		background: var(--color-primary);
+	}
+
+	.image-cta__actions:hover .image-cta__btn {
+		color: #fff;
+	}
+
+	.image-cta__actions:hover .image-cta__arrow-btn {
+		color: var(--color-secondary);
+	}
+</style>
